@@ -3,86 +3,82 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>CHESS LEGEND 👑 V2</title>
+<title>CHESS LEGEND 👑</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffd700">
+<link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/1626/1626830.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:'Segoe UI',Arial;background:#0a0a12;background-image:radial-gradient(circle at 50% 0%, #2a2100 0%, #0a0a12 60%);color:white;padding-bottom:70px}
-header{text-align:center;padding:18px 10px;background:linear-gradient(90deg,#b8860b,#ffd700,#fff3a3,#ffd700,#b8860b);position:sticky;top:0;z-index:10;box-shadow:0 4px 20px rgba(255,215,0,.4)}
-header h1{font-size:26px;margin:0;color:#1a1200;letter-spacing:1px}
-header p{font-size:13px;margin:3px;color:#3a2a00;font-weight:bold}
-#topBar{display:flex;justify-content:space-between;align-items:center;padding:12px;background:#15151f;border-bottom:2px solid #ffd700}
-#topBar b{font-size:15px;color:#ffd700}
+body{margin:0;font-family:'Segoe UI',Arial;background:#08080f;color:white;padding-bottom:80px}
+header{text-align:center;padding:20px 10px 14px;background:linear-gradient(180deg,#1a1400,#0a0a12);border-bottom:3px solid #ffd700;position:sticky;top:0;z-index:10}
+header .crown{font-size:48px;display:block}
+header h1{font-size:30px;margin:0;letter-spacing:3px;color:#ffd700;text-shadow:0 0 20px #ffd700}
+header p{font-size:13px;margin:6px 0 0;color:#ddd;letter-spacing:1px}
+#topBar{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#12121f;border-bottom:1px solid #2a2100}
+#topBar b{color:#ffd700}
+.hero{text-align:center;padding:16px 10px 0}
+.hero h2{font-size:26px;margin:0;color:#ffd700}
+.hero p{color:#aaa;font-size:13px;margin:6px}
 #boardWrap{padding:14px}
-#board{display:grid;grid-template-columns:repeat(8,1fr);width:100%;max-width:420px;margin:0 auto;aspect-ratio:1/1;border:5px solid #ffd700;border-radius:16px;overflow:hidden;box-shadow:0 0 30px rgba(255,215,0,.5), 0 15px 40px rgba(0,0,0,.8);background-size:cover}
-.cell{aspect-ratio:1/1;font-size:32px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#board{display:grid;grid-template-columns:repeat(8,1fr);width:100%;max-width:430px;margin:0 auto;aspect-ratio:1/1;border:6px solid #d4a017;border-radius:18px;overflow:hidden;box-shadow:0 0 35px rgba(255,215,0,.55),0 20px 40px rgba(0,0,0,.8);background-size:cover}
+.cell{aspect-ratio:1/1;font-size:34px;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .sel{outline:3px solid #ffd700;z-index:2}
 .hintCell{outline:4px solid #00ff00 !important}
-#turn{text-align:center;font-size:19px;margin:8px 0;font-weight:bold;color:#ffd700}
+#turn{text-align:center;font-size:19px;margin:10px 0;font-weight:bold;color:#ffd700}
 #msg{text-align:center;color:#ffd700;min-height:22px;font-size:14px}
-#timers{display:flex;gap:10px;justify-content:center;padding:0 12px}
+#timers{display:flex;gap:10px;justify-content:center;padding:0 14px}
 .timer{flex:1;text-align:center;background:#1a1a28;padding:12px;border-radius:14px;font-weight:bold;font-size:15px;border:1px solid #333}
 .timer.active{border-color:#ffd700;box-shadow:0 0 15px #ffd700;color:#ffd700}
 #controls{display:flex;gap:8px;padding:12px}
 #controls button{flex:1}
-.card{background:linear-gradient(180deg,#1e1e2e,#15151f);margin:12px;border-radius:18px;padding:16px;border:1px solid #3a2f00;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.card{background:linear-gradient(180deg,#1e1e2e,#14141f);margin:12px;border-radius:20px;padding:16px;border:1px solid #3a2f00;box-shadow:0 10px 25px rgba(0,0,0,.5)}
 .card h2{margin:0 0 10px;font-size:18px;color:#ffd700}
 button,select,input,textarea{width:100%;padding:13px;margin:5px 0;border:none;border-radius:14px;font-size:15px;cursor:pointer}
-button{background:linear-gradient(90deg,#769656,#4a6b3a);color:white;font-weight:bold}
-button:active{transform:scale(0.97)}
+button{background:linear-gradient(90deg,#8a6d00,#d4a017);color:white;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+button:active{transform:scale(.97)}
 select{background:#222;color:white}
 input,textarea{background:#111;color:white;border:1px solid #333}
-.goldBtn{background:linear-gradient(90deg,#ffd700,#ff9800) !important;color:black !important}
-.purpleBtn{background:#6a5acd !important}
-.orangeBtn{background:#ff9800 !important;color:black !important}
-.pinkBtn{background:#ff00ff !important}
-.redBtn{background:#ff4757 !important}
-.blueBtn{background:#2196f3 !important}
+.goldBtn{background:linear-gradient(90deg,#ffd700,#ff9800)!important;color:#000!important}
+.purpleBtn{background:#6a5acd!important}
+.orangeBtn{background:#ff9800!important;color:#000!important}
+.pinkBtn{background:#ff00ff!important}
+.redBtn{background:#ff4757!important}
+.blueBtn{background:#2196f3!important}
+.greenBtn{background:linear-gradient(90deg,#769656,#4a6b3a)!important}
 .rankBar{background:#333;height:14px;border-radius:8px;overflow:hidden}
 .rankFill{background:linear-gradient(90deg,#ffd700,#ff9800);height:100%;width:0%}
-.skinCard{background:#111;padding:10px;border-radius:10px;margin:6px 0}
+.skinCard{background:#111;padding:10px;border-radius:12px;margin:6px 0}
 .small{font-size:12px;color:#aaa}
 .profileRow{display:flex;gap:12px;align-items:center}
-.profileRow img{width:64px;height:64px;border-radius:50%;border:3px solid #ffd700;object-fit:cover;background:#333}
-.leaderRow{display:flex;justify-content:space-between;padding:8px 10px;background:#111;border-radius:10px;margin:5px 0;border:1px solid #222}
+.profileRow img{width:68px;height:68px;border-radius:50%;border:3px solid #ffd700;object-fit:cover;background:#333}
+.leaderRow{display:flex;justify-content:space-between;padding:9px 10px;background:#111;border-radius:10px;margin:5px 0;border:1px solid #222}
 .leaderRow.me{border-color:#ffd700;background:#2a2100}
 .badge{display:inline-block;background:#ffd700;color:#000;padding:3px 8px;border-radius:20px;font-size:12px;font-weight:bold;margin:2px}
 @keyframes shake{0%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-6px)}100%{transform:translateX(0)}}
-.shake{animation:shake 0.3s}
-#bottomNav{position:fixed;bottom:0;left:0;right:0;background:#15151f;display:flex;padding:10px;border-top:2px solid #ffd700;z-index:20}
+.shake{animation:shake .3s}
+#bottomNav{position:fixed;bottom:0;left:0;right:0;background:#12121f;display:flex;padding:10px;border-top:2px solid #ffd700;z-index:20}
 #bottomNav button{background:none;font-size:13px;padding:6px}
 </style>
 </head>
 <body>
-<header><h1>♟️ CHESS LEGEND 👑</h1><p>العب • اتعلم • ابقى أسطورة - V2</p></header>
+<header><span class="crown">👑</span><h1>CHESS LEGEND</h1><p>MASTER THE BOARD • BECOME A LEGEND</p></header>
 <div id="topBar"><span>🏆 <b id="topPoints">0</b> نقطة</span><span id="topRank">🌱 مبتدئ</span><span>🔥 <b id="topStreak">0</b> يوم</span></div>
+<div class="hero"><h2>Play. Learn. Become Legend.</h2><p>العب ضد الأساطير واجمع النقاط واطلع في لوحة الشرف</p></div>
 <div id="boardWrap"><div id="board"></div></div>
 <div id="turn">دور الأبيض ⚪</div>
 <div id="msg"></div>
 <div id="timers"><div id="whiteTimer" class="timer">⚪ 10:00</div><div id="blackTimer" class="timer">⚫ 10:00</div></div>
-<div id="controls">
-<button onclick="startGame()">🔄 جديدة</button>
-<button onclick="resetTimer()" class="blueBtn">⏱️ مؤقت</button>
-<button onclick="cheatMove()" class="pinkBtn">😈 غش VIP</button>
-</div>
-<div style="display:flex;gap:8px;padding:0 10px">
+<div id="controls"><button onclick="startGame()" class="greenBtn">▶ PLAY</button><button onclick="resetTimer()" class="blueBtn">⏱️ مؤقت</button><button onclick="cheatMove()" class="pinkBtn">😈 غش VIP</button></div>
+<div style="display:flex;gap:8px;padding:0 12px">
 <label style="flex:1;text-align:center"><input type="checkbox" id="soundToggle" checked> 🔊 صوت</label>
 <label style="flex:1;text-align:center"><input type="checkbox" id="vibToggle" checked> 💥 اهتزاز</label>
 <label style="flex:1;text-align:center"><input type="checkbox" id="voiceToggle" checked> 🎤 معلق</label>
 </div>
 
-<div class="card"><h2>🧑 بروفايلي</h2>
-<div class="profileRow"><img id="profileImg" src="https://via.placeholder.com/64?text=👑"><div style="flex:1"><b id="profileNameShow" style="font-size:18px">لاعب جديد</b><div class="small" id="profileStats">0 فوز • 0 نقطة</div><div id="profileBadges"></div></div></div>
-<input id="playerNameInput" placeholder="اكتب اسمك هنا...">
-<input type="file" accept="image/*" onchange="changeProfilePic(event)">
-<button class="goldBtn" onclick="saveProfile()">حفظ البروفايل 💾</button>
-</div>
-
+<div class="card"><h2>🧑 بروفايلي</h2><div class="profileRow"><img id="profileImg" src="https://cdn-icons-png.flaticon.com/512/1626/1626830.png"><div style="flex:1"><b id="profileNameShow" style="font-size:18px">لاعب جديد</b><div class="small" id="profileStats">0 فوز • 0 نقطة</div><div id="profileBadges"></div></div></div><input id="playerNameInput" placeholder="اكتب اسمك هنا..."><input type="file" accept="image/*" onchange="changeProfilePic(event)"><button class="goldBtn" onclick="saveProfile()">حفظ البروفايل 💾</button></div>
 <div class="card"><h2>🏆 لوحة الشرف - Top 10</h2><div id="leaderboard"></div><div id="myLeaderRank" class="small" style="text-align:center;margin-top:6px"></div></div>
-
 <div class="card"><h2>🎖️ إنجازاتي</h2><div id="achievementsBox"></div></div>
-
-<div class="card"><h2>⚡ Blitz Rush - 10 ماتشات</h2><div>الماتش: <b id="blitzStep">0 / 10</b> | فوز: <b id="blitzWins">0</b></div><div id="blitzInfo" class="small">كل ماتش 1 دقيقة بس، اكسب أكتر عدد</div><button class="redBtn" onclick="startBlitz()">ابدأ Blitz Rush ⚡</button></div>
-
+<div class="card"><h2>⚡ Blitz Rush - 10 ماتشات</h2><div>الماتش: <b id="blitzStep">0 / 10</b> | فوز: <b id="blitzWins">0</b></div><div id="blitzInfo" class="small">كل ماتش 1 دقيقة بس</div><button class="redBtn" onclick="startBlitz()">ابدأ Blitz Rush ⚡</button></div>
 <div class="card"><h2>🏆 بطولة الأساطير - 10000 نقطة</h2><div>انت في: <b id="tourStep">0 / 4</b></div><div id="tourInfo" class="small">اكسب 4 أساطير ورا بعض</div><button class="goldBtn" onclick="startTournament()">ابدأ البطولة 🏆</button><button id="nextTourBtn" style="display:none" class="blueBtn" onclick="nextTournament()">اللي بعده ⏭️</button></div>
 <div class="card"><h2>🧩 التحدي اليومي - 500 نقطة</h2><div id="dailyChalText">تحدي النهاردة جاهز</div><button class="orangeBtn" onclick="loadDailyChallenge()">العب تحدي النهاردة</button></div>
 <div class="card"><h2>🏆 الرانك</h2><div style="text-align:center;font-size:22px" id="rankTitle">🌱 مبتدئ</div><div>فوز: <b id="winsCount">0</b> | خسارة: <b id="lossCount">0</b></div><div>اللي بعده: <b id="nextRank">هاوي</b></div><div class="rankBar"><div class="rankFill" id="rankFill"></div></div></div>
@@ -90,39 +86,28 @@ input,textarea{background:#111;color:white;border:1px solid #333}
 <div class="card"><h2>🎨 متجر السكنات</h2><div>🏆 نقاطك: <b id="shopPoints">0</b> | السكن: <b id="currentSkin">عادي</b></div><div id="skinsList"></div></div>
 <div class="card"><h2>👑 VIP - 5000 نقطة / شهر</h2><div>🏆 نقاطك: <b id="totalPoints2">0</b></div><div id="vipStatus"></div><button class="goldBtn" id="buyVipBtn" onclick="buyVip()">اشترك بـ 5000 نقطة 👑</button><div id="vipFeatures" style="display:none"><p>✅ انت VIP!</p><input type="file" accept="image/*" onchange="changeBg(event)"><button onclick="resetBg()">رجع الخلفية</button><div id="cheatInfo" style="color:yellow;font-size:13px"></div></div></div>
 <div class="card"><h2>🎁 هدية كل يوم</h2><div>🏆 نقاطك: <b id="totalPoints">0</b> | 🔥 أيام: <b id="streak">0</b> | 🎁 هدية: <b id="todayReward">100</b></div><div id="dailyStatus" class="small"></div><button class="redBtn" id="claimBtn" onclick="claimDaily()">خد هديتك 🎁</button></div>
-<div class="card"><h2>📱 العب مع صاحبك (بالكود - لحد ما نعمل أونلاين حقيقي)</h2><button onclick="makeOnlineCode()">اعمل كود 🔗</button><textarea id="onlineCode" rows="2" placeholder="الكود هيظهر هنا"></textarea><button onclick="copyOnlineCode()">انسخ الكود</button><textarea id="pasteCode" rows="2" placeholder="الصق كود صاحبك"></textarea><button class="blueBtn" onclick="loadOnlineCode()">حمل طاولة صاحبك</button><div id="onlineInfo" class="small"></div></div>
+<div class="card"><h2>📱 العب مع صاحبك</h2><button onclick="makeOnlineCode()">اعمل كود 🔗</button><textarea id="onlineCode" rows="2" placeholder="الكود هيظهر هنا"></textarea><button onclick="copyOnlineCode()">انسخ الكود</button><textarea id="pasteCode" rows="2" placeholder="الصق كود صاحبك"></textarea><button class="blueBtn" onclick="loadOnlineCode()">حمل طاولة صاحبك</button><div id="onlineInfo" class="small"></div></div>
 <div class="card"><h2>👑 ضد الأساطير</h2><select id="mode"><option value="2p">2 لاعبين على نفس الموبايل</option><option value="cpu">ضد الكمبيوتر</option></select><select id="legend"><option value="magnus">ماجنوس</option><option value="hikaru">هيكارو</option><option value="fischer">فيشر</option><option value="tal">تال</option></select><button onclick="startGame()">ابدأ اللعبة</button></div>
 <div class="card"><h2>📚 قاموس</h2><button class="purpleBtn" onclick="showDict('pieces')">أسامي القطع</button><button class="purpleBtn" onclick="showDict('attacks')">أسامي الهجمات</button><button class="purpleBtn" onclick="showDict('terms')">مصطلحات</button><div id="dictBox" style="background:#111;padding:10px;border-radius:10px">دوس على أي زرار</div></div>
 <div class="card"><h2>🧩 ألغاز</h2><button class="orangeBtn" onclick="loadPuzzle(0)">لغز 1 - كش مات في 1</button><button class="orangeBtn" onclick="loadPuzzle(1)">لغز 2 - شوكة</button><button class="orangeBtn" onclick="loadPuzzle(2)">لغز 3 - تضحية</button><button class="orangeBtn" onclick="loadPuzzle(3)">لغز 4 - كش مزدوج</button><div id="puzzleBox" style="background:#111;padding:10px;border-radius:10px">دوس على أي لغز</div></div>
 <div class="card"><h2>🎓 مدرسة المحترفين</h2><button onclick="showLesson(1)">افتتاحيات</button><button onclick="showLesson(2)">تكتيكات</button><button onclick="showLesson(3)">نهايات</button><div id="lesson" style="background:#111;padding:10px;border-radius:10px">دوس على أي درس</div></div>
-<div id="bottomNav"><button onclick="window.scrollTo(0,0)">♟️ طاولة</button><button onclick="document.querySelectorAll('.card')[0].scrollIntoView()">🧑 بروفايل</button><button onclick="document.querySelectorAll('.card')[1].scrollIntoView()">🏆 شرف</button><button onclick="document.querySelectorAll('.card')[5].scrollIntoView()">🎨 متجر</button></div>
-
+<div id="bottomNav"><button onclick="window.scrollTo(0,0)">♟️ طاولة</button><button onclick="document.querySelectorAll('.card')[0].scrollIntoView()">🧑 بروفايل</button><button onclick="document.querySelectorAll('.card')[1].scrollIntoView()">🏆 شرف</button><button onclick="document.querySelectorAll('.card')[7].scrollIntoView()">🎨 متجر</button></div>
 <script>
-// ===== صوت المعلق =====
-function speak(text){ if(!document.getElementById("voiceToggle").checked) return; try{ let u=new SpeechSynthesisUtterance(text); u.lang='ar-EG'; u.rate=1.1; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){} }
-function playSound(t){if(!document.getElementById("soundToggle").checked) return; try{let ctx=new (window.AudioContext||window.webkitAudioContext)();let o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);if(t=="move"){o.frequency.value=500;g.gain.value=0.2;o.start();o.stop(ctx.currentTime+0.1);}if(t=="capture"){o.frequency.value=200;g.gain.value=0.3;o.start();o.stop(ctx.currentTime+0.2);}if(t=="check"){o.frequency.value=800;g.gain.value=0.3;o.start();o.stop(ctx.currentTime+0.3);}if(t=="win"){o.frequency.value=1000;g.gain.value=0.3;o.start();o.stop(ctx.currentTime+0.5);}}catch(e){}}
+function speak(t){if(!document.getElementById("voiceToggle").checked) return; try{let u=new SpeechSynthesisUtterance(t);u.lang='ar-EG';u.rate=1.1;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function playSound(t){if(!document.getElementById("soundToggle").checked) return; try{let ctx=new (window.AudioContext||window.webkitAudioContext)();let o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);if(t=="move"){o.frequency.value=500;g.gain.value=.2;o.start();o.stop(ctx.currentTime+.1);}if(t=="capture"){o.frequency.value=200;g.gain.value=.3;o.start();o.stop(ctx.currentTime+.2);}if(t=="check"){o.frequency.value=800;g.gain.value=.3;o.start();o.stop(ctx.currentTime+.3);}if(t=="win"){o.frequency.value=1000;g.gain.value=.3;o.start();o.stop(ctx.currentTime+.5);}}catch(e){}}
 function shakeBoard(){if(!document.getElementById("vibToggle").checked) return;let b=document.getElementById("board");b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");if(navigator.vibrate) navigator.vibrate(100);}
-
-// ===== بروفايل =====
-function saveProfile(){ let n=document.getElementById("playerNameInput").value.trim(); if(n){ localStorage.setItem("player_name", n); } updateProfileUI(); alert("اتحفظ يا أسطورة 👑"); }
-function changeProfilePic(e){ let f=e.target.files[0]; let r=new FileReader(); r.onload=function(ev){ localStorage.setItem("player_pic", ev.target.result); updateProfileUI(); }; r.readAsDataURL(f); }
-function updateProfileUI(){ let name=localStorage.getItem("player_name")||"لاعب جديد"; let pic=localStorage.getItem("player_pic"); let wins=parseInt(localStorage.getItem("chess_wins")||"0"); let total=parseInt(localStorage.getItem("chess_total")||"0"); document.getElementById("profileNameShow").innerHTML=name; if(pic) document.getElementById("profileImg").src=pic; document.getElementById("profileStats").innerHTML=wins+" فوز • "+total+" نقطة • "+getRankIndexName(); let badges=""; let ach=getAchievements(); if(ach.firstWin) badges+="<span class='badge'>🥇 أول فوز</span>"; if(ach.monster) badges+="<span class='badge'>😈 الوحش</span>"; if(ach.queenEater) badges+="<span class='badge'>👑 آكل الوزير</span>"; if(ach.firstMate) badges+="<span class='badge'>♟️ أول كش مات</span>"; document.getElementById("profileBadges").innerHTML=badges; updateLeaderboard(); updateAchievementsUI(); }
-function getRankIndexName(){ let w=parseInt(localStorage.getItem("chess_wins")||"0"); let idx=0; for(let i=0;i<ranks.length;i++){ if(w>=ranks[i].need) idx=i; } return ranks[idx].name; }
-
-// ===== لوحة الشرف =====
+function saveProfile(){let n=document.getElementById("playerNameInput").value.trim();if(n) localStorage.setItem("player_name",n);updateProfileUI();alert("اتحفظ يا أسطورة 👑");}
+function changeProfilePic(e){let f=e.target.files[0];let r=new FileReader();r.onload=function(ev){localStorage.setItem("player_pic",ev.target.result);updateProfileUI();};r.readAsDataURL(f);}
+function updateProfileUI(){let name=localStorage.getItem("player_name")||"لاعب جديد";let pic=localStorage.getItem("player_pic");let wins=parseInt(localStorage.getItem("chess_wins")||"0");let total=parseInt(localStorage.getItem("chess_total")||"0");document.getElementById("profileNameShow").innerHTML=name;if(pic) document.getElementById("profileImg").src=pic;document.getElementById("profileStats").innerHTML=wins+" فوز • "+total+" نقطة • "+getRankIndexName();let badges="";let ach=getAchievements();if(ach.firstWin) badges+="<span class='badge'>🥇 أول فوز</span>";if(ach.monster) badges+="<span class='badge'>😈 الوحش</span>";if(ach.queenEater) badges+="<span class='badge'>👑 آكل الوزير</span>";if(ach.firstMate) badges+="<span class='badge'>♟️ أول كش مات</span>";document.getElementById("profileBadges").innerHTML=badges;updateLeaderboard();updateAchievementsUI();}
+function getRankIndexName(){let w=parseInt(localStorage.getItem("chess_wins")||"0");let idx=0;for(let i=0;i<ranks.length;i++){if(w>=ranks[i].need) idx=i;}return ranks[idx].name;}
 let fakeLeaders=[{name:"Magnus 👑",pts:15400},{name:"Hikaru ⚡",pts:13200},{name:"Fischer 🔥",pts:11800},{name:"Tal 🎩",pts:9800},{name:"يحيى الأسطورة",pts:8500},{name:"Nour",pts:7200},{name:"Omar",pts:6100},{name:"Laila",pts:5400},{name:"Ziad",pts:4300}];
-function updateLeaderboard(){ let myName=localStorage.getItem("player_name")||"انت"; let myPts=parseInt(localStorage.getItem("chess_total")||"0"); let all=[...fakeLeaders, {name:myName+" (انت)", pts:myPts, me:true}]; all.sort((a,b)=>b.pts-a.pts); let top=all.slice(0,10); let html=""; top.forEach((p,i)=>{ html+="<div class='leaderRow "+(p.me?"me":"")+"'><span>"+(i+1)+". "+p.name+"</span><b>"+p.pts+"</b></div>"; }); document.getElementById("leaderboard").innerHTML=html; let myRank=all.findIndex(p=>p.me)+1; document.getElementById("myLeaderRank").innerHTML="انت رقم <b>"+myRank+"</b> من 10 - عاش!"; }
-
-// ===== إنجازات =====
-function getAchievements(){ try{ return JSON.parse(localStorage.getItem("ach")||"{}"); }catch(e){ return {}; } }
-function setAch(k){ let a=getAchievements(); if(!a[k]){ a[k]=true; localStorage.setItem("ach", JSON.stringify(a)); if(k=="monster") alert("🎖️ إنجاز جديد: الوحش! كسبت 5 ورا بعض"); if(k=="queenEater"){ let t=parseInt(localStorage.getItem("chess_total")||"0")+100; localStorage.setItem("chess_total",t); alert("🎖️ أكلت الوزير! +100 نقطة"); } if(k=="firstMate"){ let owned=JSON.parse(localStorage.getItem("chess_owned")||'["normal"]'); if(!owned.includes("crystal")){ owned.push("crystal"); localStorage.setItem("chess_owned", JSON.stringify(owned)); alert("🎖️ أول كش مات! خدت سكن كريستال هدية 💎"); } } if(k=="firstWin") alert("🎖️ أول فوز ليك! عاش"); updateProfileUI(); } }
-function updateAchievementsUI(){ let a=getAchievements(); let html=""; html+="<div>🥇 أول فوز: "+(a.firstWin?"✅":"❌")+"</div>"; html+="<div>😈 الوحش - 5 فوز ورا بعض: "+(a.monster?"✅":"❌")+" (فوز ورا بعض: "+(parseInt(localStorage.getItem("win_streak")||"0"))+")</div>"; html+="<div>👑 آكل الوزير: "+(a.queenEater?"✅ +100":"❌")+"</div>"; html+="<div>♟️ أول كش مات: "+(a.firstMate?"✅ سكن هدية":"❌")+"</div>"; document.getElementById("achievementsBox").innerHTML=html; }
-
-// ===== Blitz Rush =====
-let blitzMode=false, blitzStep=0, blitzWinsCount=0;
-function startBlitz(){ blitzMode=true; blitzStep=1; blitzWinsCount=0; document.getElementById("blitzStep").innerHTML="1 / 10"; document.getElementById("blitzWins").innerHTML="0"; document.getElementById("blitzInfo").innerHTML="Blitz Rush شغال! كل ماتش دقيقة"; mode="cpu"; document.getElementById("mode").value="cpu"; document.getElementById("timeSelect").value="60"; initBoard(); draw(); resetTimer(); window.scrollTo(0,0); speak("يلا Blitz Rush!"); }
-function nextBlitz(){ blitzStep++; if(blitzStep>10){ blitzMode=false; alert("خلصت Blitz Rush! كسبت "+blitzWinsCount+" من 10"); document.getElementById("blitzInfo").innerHTML="خلصت! كسبت "+blitzWinsCount+" / 10"; return; } document.getElementById("blitzStep").innerHTML=blitzStep+" / 10"; initBoard(); draw(); resetTimer(); }
-
+function updateLeaderboard(){let myName=localStorage.getItem("player_name")||"انت";let myPts=parseInt(localStorage.getItem("chess_total")||"0");let all=[...fakeLeaders,{name:myName+" (انت)",pts:myPts,me:true}];all.sort((a,b)=>b.pts-a.pts);let top=all.slice(0,10);let html="";top.forEach((p,i)=>{html+="<div class='leaderRow "+(p.me?"me":"")+"'><span>"+(i+1)+". "+p.name+"</span><b>"+p.pts+"</b></div>";});document.getElementById("leaderboard").innerHTML=html;let myRank=all.findIndex(p=>p.me)+1;document.getElementById("myLeaderRank").innerHTML="انت رقم <b>"+myRank+"</b> من 10 - عاش!";}
+function getAchievements(){try{return JSON.parse(localStorage.getItem("ach")||"{}");}catch(e){return {};}}
+function setAch(k){let a=getAchievements();if(!a[k]){a[k]=true;localStorage.setItem("ach",JSON.stringify(a));if(k=="monster") alert("🎖️ إنجاز جديد: الوحش! كسبت 5 ورا بعض");if(k=="queenEater"){let t=parseInt(localStorage.getItem("chess_total")||"0")+100;localStorage.setItem("chess_total",t);alert("🎖️ أكلت الوزير! +100 نقطة");}if(k=="firstMate"){let owned=JSON.parse(localStorage.getItem("chess_owned")||'["normal"]');if(!owned.includes("crystal")){owned.push("crystal");localStorage.setItem("chess_owned",JSON.stringify(owned));alert("🎖️ أول كش مات! خدت سكن كريستال هدية 💎");}}if(k=="firstWin") alert("🎖️ أول فوز ليك! عاش");updateProfileUI();}}
+function updateAchievementsUI(){let a=getAchievements();let html="";html+="<div>🥇 أول فوز: "+(a.firstWin?"✅":"❌")+"</div>";html+="<div>😈 الوحش - 5 فوز ورا بعض: "+(a.monster?"✅":"❌")+" (فوز ورا بعض: "+(parseInt(localStorage.getItem("win_streak")||"0"))+")</div>";html+="<div>👑 آكل الوزير: "+(a.queenEater?"✅ +100":"❌")+"</div>";html+="<div>♟️ أول كش مات: "+(a.firstMate?"✅ سكن هدية":"❌")+"</div>";document.getElementById("achievementsBox").innerHTML=html;}
+let blitzMode=false,blitzStep=0,blitzWinsCount=0;
+function startBlitz(){blitzMode=true;blitzStep=1;blitzWinsCount=0;document.getElementById("blitzStep").innerHTML="1 / 10";document.getElementById("blitzWins").innerHTML="0";document.getElementById("blitzInfo").innerHTML="Blitz Rush شغال! كل ماتش دقيقة";mode="cpu";document.getElementById("mode").value="cpu";document.getElementById("timeSelect").value="60";initBoard();draw();resetTimer();window.scrollTo(0,0);speak("يلا Blitz Rush!");}
+function nextBlitz(){blitzStep++;if(blitzStep>10){blitzMode=false;alert("خلصت Blitz Rush! كسبت "+blitzWinsCount+" من 10");document.getElementById("blitzInfo").innerHTML="خلصت! كسبت "+blitzWinsCount+" / 10";return;}document.getElementById("blitzStep").innerHTML=blitzStep+" / 10";initBoard();draw();resetTimer();}
 let tourLegends=["magnus","hikaru","fischer","tal"],tourNames={magnus:"ماجنوس",hikaru:"هيكارو",fischer:"فيشر",tal:"تال"},tourStep=0,inTournament=false;
 function startTournament(){tourStep=0;inTournament=true;mode="cpu";legend=tourLegends[0];document.getElementById("mode").value="cpu";document.getElementById("legend").value=legend;document.getElementById("tourStep").innerHTML="1 / 4 - ضد "+tourNames[legend];document.getElementById("tourInfo").innerHTML="انت ضد "+tourNames[legend]+" دلوقتي";document.getElementById("nextTourBtn").style.display="none";initBoard();draw();resetTimer();window.scrollTo(0,0);}
 function nextTournament(){tourStep++;if(tourStep>=4){let total=parseInt(localStorage.getItem("chess_total")||"0")+10000;localStorage.setItem("chess_total",total);alert("🏆 كسبت البطولة! +10000 نقطة");document.getElementById("tourInfo").innerHTML="انت بطل الأساطير! 👑";document.getElementById("nextTourBtn").style.display="none";inTournament=false;loadDaily();return;}legend=tourLegends[tourStep];document.getElementById("legend").value=legend;document.getElementById("tourStep").innerHTML=(tourStep+1)+" / 4 - ضد "+tourNames[legend];document.getElementById("tourInfo").innerHTML="دلوقتي ضد "+tourNames[legend];initBoard();draw();resetTimer();document.getElementById("nextTourBtn").style.display="none";}
@@ -137,18 +122,18 @@ let ranks=[{name:"🌱 مبتدئ",need:0,reward:0},{name:"🎯 هاوي",need:1
 function getWins(){return parseInt(localStorage.getItem("chess_wins")||"0");}
 function getLoss(){return parseInt(localStorage.getItem("chess_loss")||"0");}
 function getRankIndex(){let w=getWins();let idx=0;for(let i=0;i<ranks.length;i++){if(w>=ranks[i].need) idx=i;}return idx;}
-function updateRankUI(){let w=getWins(),l=getLoss(),idx=getRankIndex(),cur=ranks[idx],next=ranks[idx+1];document.getElementById("winsCount").innerHTML=w;document.getElementById("lossCount").innerHTML=l;document.getElementById("rankTitle").innerHTML=cur.name;document.getElementById("topRank").innerHTML=cur.name;document.getElementById("topPoints").innerHTML=parseInt(localStorage.getItem("chess_total")||"0");document.getElementById("topStreak").innerHTML=parseInt(localStorage.getItem("chess_streak")||"0");if(next){document.getElementById("nextRank").innerHTML=next.name+" (محتاج "+next.need+" فوز)";document.getElementById("rankFill").style.width=Math.min(100,((w-cur.need)/(next.need-cur.need))*100)+"%";}else{document.getElementById("nextRank").innerHTML="انت القمة!";document.getElementById("rankFill").style.width="100%";} updateProfileUI();}
-function onWin(){let oldIdx=getRankIndex();let w=getWins()+1;localStorage.setItem("chess_wins",w);let streak=parseInt(localStorage.getItem("win_streak")||"0")+1;localStorage.setItem("win_streak",streak);let total=parseInt(localStorage.getItem("chess_total")||"0")+200;localStorage.setItem("chess_total",total);let newIdx=getRankIndex();setAch("firstWin"); if(streak>=5) setAch("monster"); if(streak>=1) setAch("firstMate"); speak("Checkmate! أسطورة!"); if(blitzMode){ blitzWinsCount++; document.getElementById("blitzWins").innerHTML=blitzWinsCount; setTimeout(nextBlitz, 800); } if(newIdx>oldIdx){let bonus=ranks[newIdx].reward;total+=bonus;localStorage.setItem("chess_total",total);alert("🏆 رانك جديد: "+ranks[newIdx].name+" +"+bonus+" نقطة");}else alert("🎉 كسبت! +200 نقطة");if(inTournament){document.getElementById("nextTourBtn").style.display="block";document.getElementById("tourInfo").innerHTML="كسبت! دوس اللي بعده";}updateRankUI();loadDaily();}
-function onLoss(){localStorage.setItem("chess_loss",getLoss()+1);localStorage.setItem("win_streak","0");speak("هارد لك، الجاية أحسن"); if(blitzMode) setTimeout(nextBlitz,800); updateRankUI();}
+function updateRankUI(){let w=getWins(),l=getLoss(),idx=getRankIndex(),cur=ranks[idx],next=ranks[idx+1];document.getElementById("winsCount").innerHTML=w;document.getElementById("lossCount").innerHTML=l;document.getElementById("rankTitle").innerHTML=cur.name;document.getElementById("topRank").innerHTML=cur.name;document.getElementById("topPoints").innerHTML=parseInt(localStorage.getItem("chess_total")||"0");document.getElementById("topStreak").innerHTML=parseInt(localStorage.getItem("chess_streak")||"0");if(next){document.getElementById("nextRank").innerHTML=next.name+" (محتاج "+next.need+" فوز)";document.getElementById("rankFill").style.width=Math.min(100,((w-cur.need)/(next.need-cur.need))*100)+"%";}else{document.getElementById("nextRank").innerHTML="انت القمة!";document.getElementById("rankFill").style.width="100%";}updateProfileUI();}
+function onWin(){let oldIdx=getRankIndex();let w=getWins()+1;localStorage.setItem("chess_wins",w);let streak=parseInt(localStorage.getItem("win_streak")||"0")+1;localStorage.setItem("win_streak",streak);let total=parseInt(localStorage.getItem("chess_total")||"0")+200;localStorage.setItem("chess_total",total);let newIdx=getRankIndex();setAch("firstWin");if(streak>=5) setAch("monster");if(streak>=1) setAch("firstMate");speak("Checkmate! أسطورة!");if(blitzMode){blitzWinsCount++;document.getElementById("blitzWins").innerHTML=blitzWinsCount;setTimeout(nextBlitz,800);}if(newIdx>oldIdx){let bonus=ranks[newIdx].reward;total+=bonus;localStorage.setItem("chess_total",total);alert("🏆 رانك جديد: "+ranks[newIdx].name+" +"+bonus+" نقطة");}else alert("🎉 كسبت! +200 نقطة");if(inTournament){document.getElementById("nextTourBtn").style.display="block";document.getElementById("tourInfo").innerHTML="كسبت! دوس اللي بعده";}updateRankUI();loadDaily();}
+function onLoss(){localStorage.setItem("chess_loss",getLoss()+1);localStorage.setItem("win_streak","0");speak("هارد لك، الجاية أحسن");if(blitzMode) setTimeout(nextBlitz,800);updateRankUI();}
 let whiteTime=600,blackTime=600,timerInterval=null,timerPaused=false,gameOver=false;
 function formatTime(s){let m=Math.floor(s/60),sec=s%60;return m+":"+(sec<10?"0"+sec:sec);}
 function updateTimerUI(){let w=document.getElementById("whiteTimer"),b=document.getElementById("blackTimer");w.innerHTML="⚪ "+formatTime(whiteTime);b.innerHTML="⚫ "+formatTime(blackTime);w.classList.toggle("active",turn=="w"&&!gameOver);b.classList.toggle("active",turn=="b"&&!gameOver);}
 function resetTimer(){let t=parseInt(document.getElementById("timeSelect").value);whiteTime=t;blackTime=t;gameOver=false;timerPaused=false;if(timerInterval) clearInterval(timerInterval);timerInterval=setInterval(()=>{if(timerPaused||gameOver) return;if(turn=="w"){whiteTime--;if(whiteTime<=0){whiteTime=0;endByTime("الأسود");}}else{blackTime--;if(blackTime<=0){blackTime=0;endByTime("الأبيض");}}updateTimerUI();},1000);updateTimerUI();}
 function pauseTimer(){timerPaused=!timerPaused;document.getElementById("pauseBtn").innerHTML=timerPaused?"كمل ▶️":"وقف ⏸️";}
 function endByTime(winner){gameOver=true;clearInterval(timerInterval);document.getElementById("msg").innerHTML="⏱️ الوقت خلص! "+winner+" كسب";if(mode=="cpu"){if(winner=="الأبيض") onWin(); else onLoss();}alert("الوقت خلص! "+winner+" كسب");}
-let skins={normal:{name:"عادي",price:0,light:"#eeeed2",dark:"#769656",white:"white",black:"black",desc:"العادي"},gold:{name:"طاولة ذهب 👑",price:2000,light:"#fff8d0",dark:"#b8860b",white:"#fff",black:"#5a3e00",desc:"ذهبي"},fire:{name:"قطع نار 🔥",price:3000,light:"#ffe0b2",dark:"#ff5722",white:"#ffeb3b",black:"#ff5722",desc:"مولعة"},ninja:{name:"نينجا 🥷",price:3000,light:"#e0e0e0",dark:"#333",white:"#00e5ff",black:"#111",desc:"غامق"},neon:{name:"نيون ⚡",price:1500,light:"#e0f7fa",dark:"#7b1fa2",white:"#00ffea",black:"#ff00ff",desc:"بتنور"},ice:{name:"ثلج ❄️",price:2500,light:"#e3f2fd",dark:"#0288d1",white:"#fff",black:"#01579b",desc:"ساقع"},pharaoh:{name:"فراعنة 🏺",price:4000,light:"#f5e6b8",dark:"#8b5a00",white:"#ffd700",black:"#3a2500",desc:"فرعوني"},robot:{name:"روبوت 🤖",price:3500,light:"#d0d0d0",dark:"#1a1a2e",white:"#00ff00",black:"#ff0055",desc:"روبوت"},crystal:{name:"كريستال 💎",price:5000,light:"#e8faff",dark:"#00bcd4",white:"#ffffff",black:"#7b1fa2",desc:"كريستال"}};
-let currentSkin=localStorage.getItem("chess_skin")||"normal";
-function getOwned(){try{return JSON.parse(localStorage.getItem("chess_owned")||'["normal"]');}catch(e){return ["normal"];}}
+let skins={normal:{name:"عادي",price:0,light:"#eeeed2",dark:"#769656",white:"white",black:"black",desc:"العادي"},gold:{name:"طاولة ذهب 👑",price:2000,light:"#fff8d0",dark:"#b8860b",white:"#fff",black:"#5a3e00",desc:"ذهبي - زي الصورة"},fire:{name:"قطع نار 🔥",price:3000,light:"#ffe0b2",dark:"#ff5722",white:"#ffeb3b",black:"#ff5722",desc:"مولعة"},ninja:{name:"نينجا 🥷",price:3000,light:"#e0e0e0",dark:"#333",white:"#00e5ff",black:"#111",desc:"غامق"},neon:{name:"نيون ⚡",price:1500,light:"#e0f7fa",dark:"#7b1fa2",white:"#00ffea",black:"#ff00ff",desc:"بتنور"},ice:{name:"ثلج ❄️",price:2500,light:"#e3f2fd",dark:"#0288d1",white:"#fff",black:"#01579b",desc:"ساقع"},pharaoh:{name:"فراعنة 🏺",price:4000,light:"#f5e6b8",dark:"#8b5a00",white:"#ffd700",black:"#3a2500",desc:"فرعوني"},robot:{name:"روبوت 🤖",price:3500,light:"#d0d0d0",dark:"#1a1a2e",white:"#00ff00",black:"#ff0055",desc:"روبوت"},crystal:{name:"كريستال 💎",price:5000,light:"#e8faff",dark:"#00bcd4",white:"#ffffff",black:"#7b1fa2",desc:"كريستال"}};
+let currentSkin=localStorage.getItem("chess_skin")||"gold";
+function getOwned(){try{return JSON.parse(localStorage.getItem("chess_owned")||'["normal","gold"]');}catch(e){return ["normal","gold"];}}
 function renderShop(){let total=parseInt(localStorage.getItem("chess_total")||"0");let owned=getOwned();document.getElementById("shopPoints").innerHTML=total;document.getElementById("currentSkin").innerHTML=skins[currentSkin].name;let html="";for(let key in skins){let s=skins[key];let has=owned.includes(key);let isCurrent=currentSkin==key;html+="<div class='skinCard'><b>"+s.name+"</b> - "+s.desc+"<br>السعر: "+s.price+"<br>";if(isCurrent) html+="<button disabled style='background:#555'>لابسه ✅</button>";else if(has) html+="<button onclick=\"applySkin('"+key+"')\" style='background:#2196f3'>البس السكن</button>";else html+="<button onclick=\"buySkin('"+key+"')\">اشتري 🛒</button>";html+="</div>";}document.getElementById("skinsList").innerHTML=html;}
 function buySkin(key){let total=parseInt(localStorage.getItem("chess_total")||"0");let owned=getOwned();if(owned.includes(key)){applySkin(key);return;}if(total<skins[key].price){alert("نقاطك مش كفاية!");return;}total-=skins[key].price;localStorage.setItem("chess_total",total);owned.push(key);localStorage.setItem("chess_owned",JSON.stringify(owned));applySkin(key);alert("مبروك! اشتريت "+skins[key].name);}
 function applySkin(key){currentSkin=key;localStorage.setItem("chess_skin",key);renderShop();updateVipUI();loadDaily();draw();}
@@ -187,8 +172,11 @@ function inCheck(col){let k=findKing(col);if(!k) return false;let enemy=col=="w"
 function getAllMoves(col){let moves=[];for(let r1=0;r1<8;r1++)for(let c1=0;c1<8;c1++){if(board[r1][c1]!=""&&colors[r1][c1]==col){for(let r2=0;r2<8;r2++)for(let c2=0;c2<8;c2++){if(canMove(r1,c1,r2,c2)){let oldP=board[r2][c2],oldC=colors[r2][c2];board[r2][c2]=board[r1][c1];colors[r2][c2]=colors[r1][c1];board[r1][c1]="";colors[r1][c1]="";let bad=inCheck(col);board[r1][c1]=board[r2][c2];colors[r1][c1]=colors[r2][c2];board[r2][c2]=oldP;colors[r2][c2]=oldC;if(!bad) moves.push([r1,c1,r2,c2]);}}}}return moves;}
 function pieceVal(p){let v={p:1,n:3,b:3,r:5,q:9,k:100};return v[p.toLowerCase()]||0;}
 function computerMove(){if(gameOver) return;let moves=getAllMoves("b");if(moves.length==0){document.getElementById("msg").innerHTML="كسبت!";playSound("win");onWin();return;}let best=moves[Math.floor(Math.random()*moves.length)];let bs=-9999;for(let m of moves){let cap=board[m[2]][m[3]]!=""?pieceVal(board[m[2]][m[3]]):0;let sc=cap*3+Math.random()*5;if(sc>bs){bs=sc;best=m;}}let wasCap=board[best[2]][best[3]]!="";board[best[2]][best[3]]=board[best[0]][best[1]];colors[best[2]][best[3]]=colors[best[0]][best[1]];board[best[0]][best[1]]="";colors[best[0]][best[1]]="";turn="w";if(wasCap) playSound("capture"); else playSound("move");if(inCheck("w")){playSound("check");shakeBoard();}draw();if(getAllMoves("w").length==0){document.getElementById("msg").innerHTML="خسرت!";onLoss();}}
-function clickCell(r,c){if(gameOver) return;if(mode=="cpu"&&turn=="b"&&!puzzleMode) return;if(sel==null){if(board[r][c]!=""&&colors[r][c]==turn) sel=[r,c];}else{let r1=sel[0],c1=sel[1];if(r==r1&&c==c1){sel=null;}else if(canMove(r1,c1,r,c)){let ms=r1+","+c1+","+r+","+c;if(puzzleMode){if(ms==puzzleSolution){board[r][c]=board[r1][c1];colors[r][c]=colors[r1][c1];board[r1][c1]="";colors[r1][c1]="";sel=null;draw();playSound("win");if(puzzleReward==500){let ts=new Date().getFullYear()+"-"+new Date().getMonth()+"-"+new Date().getDate();localStorage.setItem("daily_chal_date",ts);let total=parseInt(localStorage.getItem("chess_total")||"0")+500;localStorage.setItem("chess_total",total);document.getElementById("msg").innerHTML="صح! +500 نقطة 🎉";document.getElementById("dailyChalText").innerHTML="✅ حليت تحدي النهاردة";}else{document.getElementById("msg").innerHTML="صحححح! 🎉";document.getElementById("puzzleBox").innerHTML="صح! جرب اللي بعده";}puzzleMode=false;puzzleReward=0;loadDaily();return;}else{document.getElementById("msg").innerHTML="غلط! جرب تاني";sel=null;draw();return;}}let wasCap=board[r][c]!="";let capturedPiece=board[r][c];let oldP=board[r][c],oldC=colors[r][c];board[r][c]=board[r1][c1];colors[r][c]=colors[r1][c1];board[r1][c1]="";colors[r1][c1]="";if(inCheck(turn)){board[r1][c1]=board[r][c];colors[r1][c1]=colors[r][c];board[r][c]=oldP;colors[r][c]=oldC;document.getElementById("msg").innerHTML="مينفعش! الملك هيتكش!";}else{if(capturedPiece.toLowerCase()=="q") setAch("queenEater"); if(board[r][c]=="P"&&r==0) board[r][c]="Q";turn=turn=="w"?"b":"w";sel=null;if(wasCap) playSound("capture"); else playSound("move");if(inCheck(turn)){playSound("check");shakeBoard();document.getElementById("msg").innerHTML="كش! ♟️";speak("كش!");}draw();if(mode=="cpu"&&turn=="b") setTimeout(computerMove,500);return;}sel=null;}else{if(board[r][c]!=""&&colors[r][c]==turn) sel=[r,c];else document.getElementById("msg").innerHTML="حركة غلط!";}}draw();}
+function clickCell(r,c){if(gameOver) return;if(mode=="cpu"&&turn=="b"&&!puzzleMode) return;if(sel==null){if(board[r][c]!=""&&colors[r][c]==turn) sel=[r,c];}else{let r1=sel[0],c1=sel[1];if(r==r1&&c==c1){sel=null;}else if(canMove(r1,c1,r,c)){let ms=r1+","+c1+","+r+","+c;if(puzzleMode){if(ms==puzzleSolution){board[r][c]=board[r1][c1];colors[r][c]=colors[r1][c1];board[r1][c1]="";colors[r1][c1]="";sel=null;draw();playSound("win");if(puzzleReward==500){let ts=new Date().getFullYear()+"-"+new Date().getMonth()+"-"+new Date().getDate();localStorage.setItem("daily_chal_date",ts);let total=parseInt(localStorage.getItem("chess_total")||"0")+500;localStorage.setItem("chess_total",total);document.getElementById("msg").innerHTML="صح! +500 نقطة 🎉";document.getElementById("dailyChalText").innerHTML="✅ حليت تحدي النهاردة";}else{document.getElementById("msg").innerHTML="صحححح! 🎉";document.getElementById("puzzleBox").innerHTML="صح! جرب اللي بعده";}puzzleMode=false;puzzleReward=0;loadDaily();return;}else{document.getElementById("msg").innerHTML="غلط! جرب تاني";sel=null;draw();return;}}let wasCap=board[r][c]!="";let capturedPiece=board[r][c];let oldP=board[r][c],oldC=colors[r][c];board[r][c]=board[r1][c1];colors[r][c]=colors[r1][c1];board[r1][c1]="";colors[r1][c1]="";if(inCheck(turn)){board[r1][c1]=board[r][c];colors[r1][c1]=colors[r][c];board[r][c]=oldP;colors[r][c]=oldC;document.getElementById("msg").innerHTML="مينفعش! الملك هيتكش!";}else{if(capturedPiece.toLowerCase()=="q") setAch("queenEater");if(board[r][c]=="P"&&r==0) board[r][c]="Q";turn=turn=="w"?"b":"w";sel=null;if(wasCap) playSound("capture"); else playSound("move");if(inCheck(turn)){playSound("check");shakeBoard();document.getElementById("msg").innerHTML="كش! ♟️";speak("كش!");}draw();if(mode=="cpu"&&turn=="b") setTimeout(computerMove,500);return;}sel=null;}else{if(board[r][c]!=""&&colors[r][c]==turn) sel=[r,c];else document.getElementById("msg").innerHTML="حركة غلط!";}}draw();}
 initBoard();draw();renderShop();updateTimerUI();updateRankUI();updateProfileUI();
+</script>
+<script>
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
 </script>
 </body>
 </html>
