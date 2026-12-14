@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>CHESS LEGEND 👑</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Arial;background:radial-gradient(circle at top,#1a1a2e,#0f0f1a 60%,#000);color:white;min-height:100vh}
+header{text-align:center;padding:20px;background:linear-gradient(90deg,#ffd700,#ff6b00,#ff00ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+header h1{font-size:42px;margin:0;letter-spacing:2px}
+header p{color:#aaa;-webkit-text-fill-color:#aaa;margin:5px}
+#main{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;padding:0 15px 30px;align-items:flex-start}
+#gameArea{background:rgba(255,255,255,0.06);backdrop-filter:blur(10px);border:1px solid rgba(255,215,0,0.3);border-radius:20px;padding:20px;box-shadow:0 0 40px rgba(255,215,0,0.15)}
+#board{display:grid;grid-template-columns:repeat(8,58px);width:464px;border:6px solid #5a3e00;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.6);background-size:cover}
+.cell{width:58px;height:58px;font-size:36px;line-height:58px;cursor:pointer;text-align:center;transition:0.1s}
+.cell:hover{filter:brightness(1.2)}
+.sel{outline:3px solid #ffd700;z-index:2}
+.hintCell{outline:4px solid #00ff00 !important}
+#timers{display:flex;gap:12px;justify-content:center;margin-top:15px}
+.timer{background:#111;border:1px solid #333;padding:10px 18px;border-radius:12px;font-weight:bold;font-size:18px}
+.timer.active{border-color:#ffd700;box-shadow:0 0 15px #ffd700}
+.timer.low{color:#ff4757}
+#turn{font-size:20px;margin:10px 0}
+#msg{color:#ffd700;min-height:24px}
+#side{width:380px;display:flex;flex-direction:column;gap:12px}
+.card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:14px}
+.card h2{margin:0 0 8px;font-size:18px;color:#ffd700}
+button,select,input,textarea{width:100%;padding:10px;margin:4px 0;border:none;border-radius:10px;font-size:14px;cursor:pointer}
+button{background:linear-gradient(90deg,#769656,#4a6b3a);color:white;font-weight:bold}
+button:hover{filter:brightness(1.2)}
+select{background:#222;color:white}
+input,textarea{background:#111;color:white;border:1px solid #333}
+.goldBtn{background:linear-gradient(90deg,#ffd700,#ff9800) !important;color:black !important}
+.purpleBtn{background:#6a5acd !important}
+.orangeBtn{background:#ff9800 !important;color:black !important}
+.pinkBtn{background:#ff00ff !important}
+.redBtn{background:#ff4757 !important}
+.blueBtn{background:#2196f3 !important}
+.rankBar{background:#333;height:14px;border-radius:8px;overflow:hidden}
+.rankFill{background:linear-gradient(90deg,#ffd700,#ff9800);height:100%;width:0%;transition:0.5s}
+.skinCard{background:#1a1a1a;padding:10px;border-radius:10px;margin:6px 0;border:1px solid #333}
+@keyframes shake{0%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-6px)}100%{transform:translateX(0)}}
+.shake{animation:shake 0.3s}
+.small{font-size:12px;color:#aaa}
+</style>
+</head>
+<body>
+<header>
+<h1>♟️ CHESS LEGEND 👑</h1>
+<p>العب • اتعلم • اجمع نقاط • ابقى أسطورة</p>
+</header>
+<div id="main">
+<div id="gameArea">
+<div id="board"></div>
+<div id="turn">دور الأبيض ⚪</div>
+<div id="msg"></div>
+<div id="timers">
+<div id="whiteTimer" class="timer">⚪ الأبيض: 10:00</div>
+<div id="blackTimer" class="timer">⚫ الأسود: 10:00</div>
+</div>
+<div style="display:flex;gap:10px;margin-top:10px">
+<label style="flex:1"><input type="checkbox" id="soundToggle" checked style="width:auto"> 🔊 الصوت</label>
+<label style="flex:1"><input type="checkbox" id="vibToggle" checked style="width:auto"> 💥 الاهتزاز</label>
+</div>
+</div>
+
+<div id="side">
+<div class="card"><h2>🏆 بطولة الأساطير - 10000 نقطة</h2><div>انت في: <b id="tourStep">0 / 4</b></div><div id="tourInfo" class="small">اكسب 4 أساطير ورا بعض وخد 10000 نقطة</div><button class="goldBtn" onclick="startTournament()">ابدأ البطولة 🏆</button><button id="nextTourBtn" style="display:none" class="blueBtn" onclick="nextTournament()">اللي بعده ⏭️</button></div>
+<div class="card"><h2>🧩 التحدي اليومي - 500 نقطة</h2><div id="dailyChalText">تحدي النهاردة جاهز</div><button class="orangeBtn" onclick="loadDailyChallenge()">العب تحدي النهاردة</button></div>
+<div class="card"><h2>🏆 الرانك</h2><div style="text-align:center;font-size:22px" id="rankTitle">🌱 مبتدئ</div><div>فوز: <b id="winsCount">0</b> | خسارة: <b id="lossCount">0</b></div><div>اللي بعده: <b id="nextRank">هاوي</b></div><div class="rankBar"><div class="rankFill" id="rankFill"></div></div></div>
+<div class="card"><h2>⏱️ مؤقت البطولة</h2><select id="timeSelect"><option value="600">10 دقايق - كلاسيك</option><option value="300">5 دقايق - سريع</option><option value="180">3 دقايق - بليتز</option><option value="60">1 دقيقة - مجنون</option></select><button class="blueBtn" onclick="resetTimer()">ابدأ / رستر المؤقت</button><button id="pauseBtn" onclick="pauseTimer()">وقف ⏸️</button></div>
+<div class="card"><h2>🎨 متجر السكنات</h2><div>🏆 نقاطك: <b id="shopPoints">0</b> | السكن: <b id="currentSkin">عادي</b></div><div id="skinsList"></div></div>
+<div class="card"><h2>👑 VIP - 5000 نقطة / شهر</h2><div>🏆 نقاطك: <b id="totalPoints2">0</b></div><div id="vipStatus"></div><button class="goldBtn" id="buyVipBtn" onclick="buyVip()">اشترك بـ 5000 نقطة 👑</button><div id="vipFeatures" style="display:none"><p>✅ انت VIP!</p><input type="file" accept="image/*" onchange="changeBg(event)"><button onclick="resetBg()">رجع الخلفية</button><button class="pinkBtn" onclick="cheatMove()">😈 غش - وريني أحسن حركة</button><div id="cheatInfo" style="color:yellow;font-size:13px"></div></div></div>
+<div class="card"><h2>🎁 هدية كل يوم</h2><div>🏆 نقاطك: <b id="totalPoints">0</b> | 🔥 أيام: <b id="streak">0</b> | 🎁 هدية: <b id="todayReward">100</b></div><div id="dailyStatus" class="small"></div><button class="redBtn" id="claimBtn" onclick="claimDaily()">خد هديتك 🎁</button></div>
+<div class="card"><h2>📱 العب مع صاحبك أونلاين</h2><button onclick="makeOnlineCode()">اعمل كود 🔗</button><textarea id="onlineCode" rows="2" placeholder="الكود هيظهر هنا"></textarea><button onclick="copyOnlineCode()">انسخ الكود</button><textarea id="pasteCode" rows="2" placeholder="الصق كود صاحبك"></textarea><button class="blueBtn" onclick="loadOnlineCode()">حمل طاولة صاحبك</button><div id="onlineInfo" class="small"></div></div>
+<div class="card"><h2>👑 ضد الأساطير</h2><select id="mode"><option value="2p">2 لاعبين</option><option value="cpu">ضد الكمبيوتر</option></select><select id="legend"><option value="magnus">ماجنوس - الهادي</option><option value="hikaru">هيكارو - الهجومي</option><option value="fischer">فيشر - المجنون</option><option value="tal">تال - الساحر</option></select><button onclick="startGame()">ابدأ اللعبة</button></div>
+<div class="card"><h2>📚 قاموس الشطرنج</h2><button class="purpleBtn" onclick="showDict('pieces')">أسامي القطع</button><button class="purpleBtn" onclick="showDict('attacks')">أسامي الهجمات</button><button class="purpleBtn" onclick="showDict('terms')">مصطلحات المحترفين</button><div id="dictBox" style="background:#111;padding:10px;border-radius:10px">دوس على أي زرار</div></div>
+<div class="card"><h2>🧩 ألغاز المحترفين</h2><button class="orangeBtn" onclick="loadPuzzle(0)">لغز 1 - كش مات في 1</button><button class="orangeBtn" onclick="loadPuzzle(1)">لغز 2 - شوكة بالحصان</button><button class="orangeBtn" onclick="loadPuzzle(2)">لغز 3 - تضحية الوزير</button><button class="orangeBtn" onclick="loadPuzzle(3)">لغز 4 - كش مزدوج</button><div id="puzzleBox" style="background:#111;padding:10px;border-radius:10px">دوس على أي لغز</div></div>
+<div class="card"><h2>🎓 مدرسة المحترفين</h2><button onclick="showLesson(1)">افتتاحيات المحترفين</button><button onclick="showLesson(2)">تكتيكات تقيلة</button><button onclick="showLesson(3)">نهايات اللعبة</button><div id="lesson" style="background:#111;padding:10px;border-radius:10px">دوس على أي درس</div></div>
+</div>
+</div>
+<center><button onclick="startGame()" style="width:300px">لعبة جديدة 🔄</button></center>
+<br>
+<script>
+// ===== صوت واهتزاز =====
+function playSound(t){if(!document.getElementById("soundToggle").checked) return; try{let ctx=new (window.AudioContext||window.webkitAudioContext)();let o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);if(t=="move"){o.frequency.value=500;g.gain.value=0.2;o.start();o.stop(ctx.currentTime+0.1);}if(t=="capture"){o.frequency.value=200;g.gain.value=0.3;o.start();o.stop(ctx.currentTime+0.2);}if(t=="check"){o.frequency.value=800;g.gain.value=0.3;o.start();o.stop(ctx.currentTime+0.3);}if(t=="win"){o.frequency.value=1000;g.gain.value=0.3;o.start();o.stop(ctx.currentTime+0.5);}}catch(e){}}
+function shakeBoard(){if(!document.getElementById("vibToggle").checked) return;let b=document.getElementById("board");b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");if(navigator.vibrate) navigator.vibrate(100);}
+// ===== بطولة =====
+let tourLegends=["magnus","hikaru","fischer","tal"],tourNames={magnus:"ماجنوس",hikaru:"هيكارو",fischer:"فيشر",tal:"تال"},tourStep=0,inTournament=false;
+function startTournament(){tourStep=0;inTournament=true;mode="cpu";legend=tourLegends[0];document.getElementById("mode").value="cpu";document.getElementById("legend").value=legend;document.getElementById("tourStep").innerHTML="1 / 4 - ضد "+tourNames[legend];document.getElementById("tourInfo").innerHTML="انت ضد "+tourNames[legend]+" دلوقتي";document.getElementById("nextTourBtn").style.display="none";initBoard();draw();resetTimer();}
+function nextTournament(){tourStep++;if(tourStep>=4){let total=parseInt(localStorage.getItem("chess_total")||"0")+10000;localStorage.setItem("chess_total",total);alert("🏆 كسبت البطولة! +10000 نقطة");document.getElementById("tourInfo").innerHTML="انت بطل الأساطير! 👑";document.getElementById("nextTourBtn").style.display="none";inTournament=false;loadDaily();return;}legend=tourLegends[tourStep];document.getElementById("legend").value=legend;document.getElementById("tourStep").innerHTML=(tourStep+1)+" / 4 - ضد "+tourNames[legend];document.getElementById("tourInfo").innerHTML="دلوقتي ضد "+tourNames[legend];initBoard();draw();resetTimer();document.getElementById("nextTourBtn").style.display="none";}
+// ===== تحدي يومي =====
+let dailyPuzzles=[
+{title:"تحدي اليوم - كش مات",desc:"الأبيض يلعب ويكسب في حركة",setup:()=>{emptyBoard();setPiece(0,7,"k","b");setPiece(1,6,"p","b");setPiece(1,7,"p","b");setPiece(7,4,"K","w");setPiece(2,6,"Q","w");},solution:"2,6,0,6"},
+{title:"تحدي اليوم - شوكة",desc:"الحصان يهاجم قطعتين",setup:()=>{emptyBoard();setPiece(0,4,"k","b");setPiece(0,3,"q","b");setPiece(7,4,"K","w");setPiece(4,4,"N","w");},solution:"4,4,2,3"},
+{title:"تحدي اليوم - تضحية",desc:"ضحي بالوزير",setup:()=>{emptyBoard();setPiece(0,0,"k","b");setPiece(1,0,"p","b");setPiece(7,4,"K","w");setPiece(1,1,"Q","w");setPiece(6,0,"R","w");},solution:"1,1,1,0"}
+];
+let puzzleReward=0;
+function loadDailyChallenge(){let today=new Date().getDate();let idx=today%dailyPuzzles.length;let p=dailyPuzzles[idx];let todayStr=new Date().getFullYear()+"-"+new Date().getMonth()+"-"+new Date().getDate();if(localStorage.getItem("daily_chal_date")==todayStr){document.getElementById("dailyChalText").innerHTML="✅ حليت تحدي النهاردة";return;}p.setup();puzzleMode=true;puzzleSolution=p.solution;puzzleReward=500;turn="w";sel=null;document.getElementById("dailyChalText").innerHTML="<b>"+p.title+"</b><br>"+p.desc+"<br>لو حليته +500 نقطة";document.getElementById("msg").innerHTML="تحدي اليوم - 500 نقطة";draw();}
+// ===== اونلاين =====
+function encodeBoard(){let s="";for(let r=0;r<8;r++)for(let c=0;c<8;c++){s+=board[r][c]==""?"-":board[r][c];s+=",";s+=colors[r][c]==""?"-":colors[r][c];s+=";";}s+="|"+turn;return btoa(s);}
+function makeOnlineCode(){document.getElementById("onlineCode").value=encodeBoard();document.getElementById("onlineInfo").innerHTML="انسخ الكود وابعته لصاحبك";}
+function copyOnlineCode(){let el=document.getElementById("onlineCode");el.select();document.execCommand("copy");alert("اتنسخ!");}
+function loadOnlineCode(){try{let code=document.getElementById("pasteCode").value.trim();let s=atob(code);let parts=s.split("|");turn=parts[1];let cells=parts[0].split(";");let idx=0;for(let r=0;r<8;r++)for(let c=0;c<8;c++){let p=cells[idx].split(",");board[r][c]=p[0]=="-"?"":p[0];colors[r][c]=p[1]=="-"?"":p[1];idx++;}puzzleMode=false;draw();document.getElementById("onlineInfo").innerHTML="✅ حملت طاولة صاحبك!";}catch(e){alert("الكود غلط!");}}
+// ===== رانك =====
+let ranks=[{name:"🌱 مبتدئ",need:0,reward:0},{name:"🎯 هاوي",need:1,reward:200},{name:"⚔️ محترف",need:3,reward:500},{name:"👑 أستاذ",need:6,reward:1000},{name:"🔥 جراند ماستر",need:10,reward:3000},{name:"🌟 أسطورة",need:15,reward:10000}];
+function getWins(){return parseInt(localStorage.getItem("chess_wins")||"0");}
+function getLoss(){return parseInt(localStorage.getItem("chess_loss")||"0");}
+function getRankIndex(){let w=getWins();let idx=0;for(let i=0;i<ranks.length;i++){if(w>=ranks[i].need) idx=i;}return idx;}
+function updateRankUI(){let w=getWins(),l=getLoss(),idx=getRankIndex(),cur=ranks[idx],next=ranks[idx+1];document.getElementById("winsCount").innerHTML=w;document.getElementById("lossCount").innerHTML=l;document.getElementById("rankTitle").innerHTML=cur.name;if(next){document.getElementById("nextRank").innerHTML=next.name+" (محتاج "+next.need+" فوز)";document.getElementById("rankFill").style.width=Math.min(100,((w-cur.need)/(next.need-cur.need))*100)+"%";}else{document.getElementById("nextRank").innerHTML="انت القمة!";document.getElementById("rankFill").style.width="100%";}}
+function onWin(){let oldIdx=getRankIndex();let w=getWins()+1;localStorage.setItem("chess_wins",w);let total=parseInt(localStorage.getItem("chess_total")||"0")+200;localStorage.setItem("chess_total",total);let newIdx=getRankIndex();if(newIdx>oldIdx){let bonus=ranks[newIdx].reward;total+=bonus;localStorage.setItem("chess_total",total);alert("🏆 رانك جديد: "+ranks[newIdx].name+" +"+bonus+" نقطة");}else alert("🎉 كسبت! +200 نقطة");if(inTournament){document.getElementById("nextTourBtn").style.display="block";document.getElementById("tourInfo").innerHTML="كسبت! دوس اللي بعده";}updateRankUI();loadDaily();}
+function onLoss(){localStorage.setItem("chess_loss",getLoss()+1);updateRankUI();}
+// ===== مؤقت =====
+let whiteTime=600,blackTime=600,timerInterval=null,timerPaused=false,gameOver=false;
+function formatTime(s){let m=Math.floor(s/60),sec=s%60;return m+":"+(sec<10?"0"+sec:sec);}
+function updateTimerUI(){let w=document.getElementById("whiteTimer"),b=document.getElementById("blackTimer");w.innerHTML="⚪ "+formatTime(whiteTime);b.innerHTML="⚫ "+formatTime(blackTime);w.classList.toggle("active",turn=="w"&&!gameOver);b.classList.toggle("active",turn=="b"&&!gameOver);w.classList.toggle("low",whiteTime<=30);b.classList.toggle("low",blackTime<=30);}
+function resetTimer(){let t=parseInt(document.getElementById("timeSelect").value);whiteTime=t;blackTime=t;gameOver=false;timerPaused=false;if(timerInterval) clearInterval(timerInterval);timerInterval=setInterval(()=>{if(timerPaused||gameOver) return;if(turn=="w"){whiteTime--;if(whiteTime<=0){whiteTime=0;endByTime("الأسود");}}else{blackTime--;if(blackTime<=0){blackTime=0;endByTime("الأبيض");}}updateTimerUI();},1000);updateTimerUI();}
+function pauseTimer(){timerPaused=!timerPaused;document.getElementById("pauseBtn").innerHTML=timerPaused?"كمل ▶️":"وقف ⏸️";}
+function endByTime(winner){gameOver=true;clearInterval(timerInterval);document.getElementById("msg").innerHTML="⏱️ الوقت خلص! "+winner+" كسب";if(mode=="cpu"){if(winner=="الأبيض") onWin(); else onLoss();}alert("الوقت خلص! "+winner+" كسب");}
+// ===== متجر =====
+let skins={normal:{name:"عادي",price:0,light:"#eeeed2",dark:"#769656",white:"white",black:"black",desc:"العادي"},gold:{name:"طاولة ذهب 👑",price:2000,light:"#fff3b0",dark:"#d4a017",white:"#fff",black:"#5a3e00",desc:"ذهبي"},fire:{name:"قطع نار 🔥",price:3000,light:"#ffe0b2",dark:"#ff5722",white:"#ffeb3b",black:"#ff5722",desc:"مولعة"},ninja:{name:"نينجا 🥷",price:3000,light:"#e0e0e0",dark:"#333",white:"#00e5ff",black:"#111",desc:"غامق"},neon:{name:"نيون ⚡",price:1500,light:"#e0f7fa",dark:"#7b1fa2",white:"#00ffea",black:"#ff00ff",desc:"بتنور"},ice:{name:"ثلج ❄️",price:2500,light:"#e3f2fd",dark:"#0288d1",white:"#fff",black:"#01579b",desc:"ساقع"}};
+let currentSkin=localStorage.getItem("chess_skin")||"normal";
+function getOwned(){try{return JSON.parse(localStorage.getItem("chess_owned")||'["normal"]');}catch(e){return ["normal"];}}
+function renderShop(){let total=parseInt(localStorage.getItem("chess_total")||"0");let owned=getOwned();document.getElementById("shopPoints").innerHTML=total;document.getElementById("currentSkin").innerHTML=skins[currentSkin].name;let html="";for(let key in skins){let s=skins[key];let has=owned.includes(key);let isCurrent=currentSkin==key;html+="<div class='skinCard'><b>"+s.name+"</b> - "+s.desc+"<br>السعر: "+s.price+"<br>";if(isCurrent) html+="<button disabled style='background:#555'>لابسه ✅</button>";else if(has) html+="<button onclick=\"applySkin('"+key+"')\" style='background:#2196f3'>البس السكن</button>";else html+="<button onclick=\"buySkin('"+key+"')\">اشتري 🛒</button>";html+="</div>";}document.getElementById("skinsList").innerHTML=html;}
+function buySkin(key){let total=parseInt(localStorage.getItem("chess_total")||"0");let owned=getOwned();if(owned.includes(key)){applySkin(key);return;}if(total<skins[key].price){alert("نقاطك مش كفاية!");return;}total-=skins[key].price;localStorage.setItem("chess_total",total);owned.push(key);localStorage.setItem("chess_owned",JSON.stringify(owned));applySkin(key);alert("مبروك! اشتريت "+skins[key].name);}
+function applySkin(key){currentSkin=key;localStorage.setItem("chess_skin",key);renderShop();updateVipUI();loadDaily();draw();}
+function isVip(){return Date.now()<parseInt(localStorage.getItem("vip_exp")||"0");}
+function updateVipUI(){let total=parseInt(localStorage.getItem("chess_total")||"0");document.getElementById("totalPoints2").innerHTML=total;document.getElementById("totalPoints").innerHTML=total;document.getElementById("shopPoints").innerHTML=total;if(isVip()){let exp=new Date(parseInt(localStorage.getItem("vip_exp")));let days=Math.ceil((exp-Date.now())/(1000*60*60*24));document.getElementById("vipStatus").innerHTML="✅ VIP! فاضل "+days+" يوم";document.getElementById("buyVipBtn").style.display="none";document.getElementById("vipFeatures").style.display="block";let bg=localStorage.getItem("chess_bg");if(bg) document.getElementById("board").style.backgroundImage="url("+bg+")";}else{document.getElementById("vipStatus").innerHTML="❌ مش VIP";document.getElementById("buyVipBtn").style.display="block";document.getElementById("vipFeatures").style.display="none";document.getElementById("board").style.backgroundImage="none";}renderShop();updateRankUI();}
+function buyVip(){let total=parseInt(localStorage.getItem("chess_total")||"0");if(total<5000){alert("نقاطك مش كفاية!");return;}total-=5000;localStorage.setItem("chess_total",total);localStorage.setItem("vip_exp",Date.now()+30*24*60*60*1000);alert("مبروك! بقيت VIP 👑");updateVipUI();loadDaily();}
+function changeBg(e){if(!isVip()){alert("لازم VIP");return;}let f=e.target.files[0];let r=new FileReader();r.onload=function(ev){localStorage.setItem("chess_bg",ev.target.result);document.getElementById("board").style.backgroundImage="url("+ev.target.result+")";};r.readAsDataURL(f);}
+function resetBg(){localStorage.removeItem("chess_bg");document.getElementById("board").style.backgroundImage="none";}
+function cheatMove(){if(!isVip()){alert("الغش للـ VIP بس 😈");return;}let moves=getAllMoves(turn);if(moves.length==0) return;let best=moves[0],bs=-9999;for(let m of moves){let cap=board[m[2]][m[3]]!=""?pieceVal(board[m[2]][m[3]]):0;let sc=cap*10+Math.random()*3;if(sc>bs){bs=sc;best=m;}}document.getElementById("cheatInfo").innerHTML="😈 أحسن حركة: من ("+best[0]+","+best[1]+") لـ ("+best[2]+","+best[3]+")";draw();let cells=document.getElementById("board").children;if(cells[best[2]*8+best[3]]) cells[best[2]*8+best[3]].classList.add("hintCell");if(cells[best[0]*8+best[1]]) cells[best[0]*8+best[1]].classList.add("hintCell");}
+function getToday(){let d=new Date();return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate();}
+function getYesterday(){let d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate();}
+function loadDaily(){let total=parseInt(localStorage.getItem("chess_total")||"0");let streak=parseInt(localStorage.getItem("chess_streak")||"0");let last=localStorage.getItem("chess_last")||"";let today=getToday();if(last!=""&&last!=today&&last!=getYesterday()){streak=0;localStorage.setItem("chess_streak","0");}let next=(streak+1)*100;document.getElementById("totalPoints").innerHTML=total;document.getElementById("totalPoints2").innerHTML=total;document.getElementById("streak").innerHTML=streak;document.getElementById("todayReward").innerHTML=next;if(last==today){document.getElementById("dailyStatus").innerHTML="✅ خدت هدية النهاردة";document.getElementById("claimBtn").innerHTML="خدتها خلاص 😎";document.getElementById("claimBtn").disabled=true;}else{document.getElementById("claimBtn").disabled=false;document.getElementById("dailyStatus").innerHTML=streak>0?"🔥 مستمر "+streak+" يوم":"ابدأ أول يوم!";}updateVipUI();}
+function claimDaily(){let total=parseInt(localStorage.getItem("chess_total")||"0");let streak=parseInt(localStorage.getItem("chess_streak")||"0");let last=localStorage.getItem("chess_last")||"";let today=getToday();if(last==today) return;if(last!=getYesterday()&&last!=""&&last!=today) streak=0;streak++;let reward=streak*100;total+=reward;localStorage.setItem("chess_total",total);localStorage.setItem("chess_streak",streak);localStorage.setItem("chess_last",today);alert("مبروك! +"+reward+" نقطة 🎉");loadDaily();}
+loadDaily();
+let dicts={pieces:`<b>♔ الملك -</b> أهم قطعة، مربع واحد.<br><b>♕ الوزير -</b> أقوى قطعة.<br><b>♖ الطابية -</b> طولي وعرضي.<br><b>♗ الفيل -</b> قطري.<br><b>♘ الحصان -</b> حرف L وبينط.<br><b>♙ العسكري -</b> قدام بس.`,attacks:`<b>كش -</b> مهدد الملك.<br><b>كش مات -</b> كسبت.<br><b>شوكة -</b> تهاجم قطعتين.<br><b>دبوس -</b> تثبت قطعة.<br><b>تضحية -</b> تضحي عشان تكسب.`,terms:`<b>افتتاح -</b> أول 10 حركات.<br><b>وسط -</b> نص اللعبة.<br><b>نهاية -</b> آخر اللعبة.<br><b>تبييت -</b> تحمي الملك.`};
+function showDict(k){document.getElementById("dictBox").innerHTML=dicts[k];}
+let lessons={1:"<b>افتتاحيات:</b> سيطر على النص، طلع الحصان والفيل، وبيت بدري.",2:"<b>تكتيكات:</b> شوكة، دبوس، كش مزدوج، تضحية.",3:"<b>نهايات:</b> فعل الملك، حافظ على العسكري، احشر ملك الخصم في الزاوية."};
+function showLesson(n){document.getElementById("lesson").innerHTML=lessons[n];}
+let board,colors,turn,sel,mode="2p",legend="magnus",puzzleMode=false,puzzleSolution=null;
+function emptyBoard(){board=[];colors=[];for(let i=0;i<8;i++){board.push(["","","","","","","",""]);colors.push(["","","","","","","",""]);}}
+function setPiece(r,c,p,col){board[r][c]=p;colors[r][c]=col;}
+let puzzles=[
+{title:"لغز 1",desc:"الأبيض يلعب ويكسب.",setup:()=>{emptyBoard();setPiece(0,7,"k","b");setPiece(1,6,"p","b");setPiece(1,7,"p","b");setPiece(7,4,"K","w");setPiece(2,6,"Q","w");setPiece(6,0,"R","w");},solution:"2,6,0,6",hint:"الوزير يروح h8"},
+{title:"لغز 2",desc:"الحصان يهاجم الملك والوزير.",setup:()=>{emptyBoard();setPiece(0,4,"k","b");setPiece(0,3,"q","b");setPiece(7,4,"K","w");setPiece(4,4,"N","w");},solution:"4,4,2,3",hint:"الحصان يروح c6"},
+{title:"لغز 3",desc:"ضحي بالوزير.",setup:()=>{emptyBoard();setPiece(0,0,"k","b");setPiece(1,0,"p","b");setPiece(7,4,"K","w");setPiece(1,1,"Q","w");setPiece(6,0,"R","w");},solution:"1,1,1,0",hint:"الوزير ياكل العسكري"},
+{title:"لغز 4",desc:"حرك الفيل.",setup:()=>{emptyBoard();setPiece(0,4,"k","b");setPiece(7,4,"K","w");setPiece(3,3,"Q","w");setPiece(4,2,"B","w");},solution:"4,2,5,1",hint:"الفيل يروح b5"}
+];
+function loadPuzzle(i){let p=puzzles[i];p.setup();puzzleMode=true;puzzleSolution=p.solution;puzzleReward=0;turn="w";sel=null;document.getElementById("puzzleBox").innerHTML="<b>"+p.title+"</b><br>"+p.desc+"<br><button onclick='showHint()' style='background:#555'>تلميح؟</button>";document.getElementById("msg").innerHTML="وضع اللغز";window.currentPuzzle=i;draw();}
+function showHint(){let p=puzzles[window.currentPuzzle];document.getElementById("puzzleBox").innerHTML="<b>"+p.title+"</b><br>تلميح: "+p.hint;}
+let icons={K:"♔",Q:"♕",R:"♖",B:"♗",N:"♘",P:"♙",k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"};
+let boardEl=document.getElementById("board");
+function initBoard(){board=[["r","n","b","q","k","b","n","r"],["p","p","p","p","p","p","p","p"],["","","","","","","",""],["","","","","","","",""],["","","","","","","",""],["","","","","","","",""],["P","P","P","P","P","P","P","P"],["R","N","B","Q","K","B","N","R"]];colors=[["b","b","b","b","b","b","b","b"],["b","b","b","b","b","b","b","b"],["","","","","","","",""],["","","","","","","",""],["","","","","","","",""],["","","","","","","",""],["w","w","w","w","w","w","w","w"],["w","w","w","w","w","w","w","w"]];turn="w";sel=null;puzzleMode=false;gameOver=false;}
+function startGame(){mode=document.getElementById("mode").value;legend=document.getElementById("legend").value;initBoard();document.getElementById("puzzleBox").innerHTML="دوس على أي لغز";draw();updateTimerUI();resetTimer();}
+function draw(){boardEl.innerHTML="";let skin=skins[currentSkin];for(let r=0;r<8;r++)for(let c=0;c<8;c++){let d=document.createElement("div");d.className="cell";d.style.background=(r+c)%2==0?skin.light:skin.dark;if(sel&&sel[0]==r&&sel[1]==c) d.classList.add("sel");let p=board[r][c];if(p){d.innerHTML=icons[p];d.style.color=colors[r][c]=="w"?skin.white:skin.black;d.style.textShadow="0 0 6px black";}d.onclick=()=>clickCell(r,c);boardEl.appendChild(d);}document.getElementById("turn").innerHTML=turn=="w"?"دور الأبيض ⚪":"دور الأسود ⚫";updateTimerUI();}
+function inside(r,c){return r>=0&&r<8&&c>=0&&c<8;}
+function isEnemy(r,c,col){return inside(r,c)&&board[r][c]!=""&&colors[r][c]!=col;}
+function pathClear(r1,c1,r2,c2){let dr=Math.sign(r2-r1),dc=Math.sign(c2-c1);let r=r1+dr,c=c1+dc;while(r!=r2||c!=c2){if(board[r][c]!="") return false;r+=dr;c+=dc;}return true;}
+function canMove(r1,c1,r2,c2){if(!inside(r2,c2)) return false;if(board[r2][c2]!=""&&colors[r2][c2]==colors[r1][c1]) return false;let p=board[r1][c1].toLowerCase();let col=colors[r1][c1];let dr=r2-r1,dc=c2-c1;if(p=="p"){let dir=col=="w"?-1:1;if(dc==0&&board[r2][c2]==""){if(dr==dir) return true;if(dr==2*dir&&r1==(col=="w"?6:1)&&board[r1+dir][c1]=="") return true;}if(Math.abs(dc)==1&&dr==dir&&isEnemy(r2,c2,col)) return true;return false;}if(p=="r"){if((dr==0||dc==0)&&pathClear(r1,c1,r2,c2)) return true;return false;}if(p=="n"){if((Math.abs(dr)==2&&Math.abs(dc)==1)||(Math.abs(dr)==1&&Math.abs(dc)==2)) return true;return false;}if(p=="b"){if(Math.abs(dr)==Math.abs(dc)&&pathClear(r1,c1,r2,c2)) return true;return false;}if(p=="q"){if(((dr==0||dc==0)||Math.abs(dr)==Math.abs(dc))&&pathClear(r1,c1,r2,c2)) return true;return false;}if(p=="k"){if(Math.abs(dr)<=1&&Math.abs(dc)<=1) return true;return false;}return false;}
+function findKing(col){for(let r=0;r<8;r++)for(let c=0;c<8;c++){if(board[r][c].toLowerCase()=="k"&&colors[r][c]==col) return [r,c];}return null;}
+function inCheck(col){let k=findKing(col);if(!k) return false;let enemy=col=="w"?"b":"w";for(let r=0;r<8;r++)for(let c=0;c<8;c++){if(board[r][c]!=""&&colors[r][c]==enemy){if(canMove(r,c,k[0],k[1])) return true;}}return false;}
+function getAllMoves(col){let moves=[];for(let r1=0;r1<8;r1++)for(let c1=0;c1<8;c1++){if(board[r1][c1]!=""&&colors[r1][c1]==col){for(let r2=0;r2<8;r2++)for(let c2=0;c2<8;c2++){if(canMove(r1,c1,r2,c2)){let oldP=board[r2][c2],oldC=colors[r2][c2];board[r2][c2]=board[r1][c1];colors[r2][c2]=colors[r1][c1];board[r1][c1]="";colors[r1][c1]="";let bad=inCheck(col);board[r1][c1]=board[r2][c2];colors[r1][c1]=colors[r2][c2];board[r2][c2]=oldP;colors[r2][c2]=oldC;if(!bad) moves.push([r1,c1,r2,c2]);}}}}return moves;}
+function pieceVal(p){let v={p:1,n:3,b:3,r:5,q:9,k:100};return v[p.toLowerCase()]||0;}
+function computerMove(){if(gameOver) return;let moves=getAllMoves("b");if(moves.length==0){document.getElementById("msg").innerHTML="كسبت!";playSound("win");onWin();return;}let best=moves[Math.floor(Math.random()*moves.length)];let bs=-9999;for(let m of moves){let cap=board[m[2]][m[3]]!=""?pieceVal(board[m[2]][m[3]]):0;let sc=cap*3+Math.random()*5;if(sc>bs){bs=sc;best=m;}}let wasCap=board[best[2]][best[3]]!="";board[best[2]][best[3]]=board[best[0]][best[1]];colors[best[2]][best[3]]=colors[best[0]][best[1]];board[best[0]][best[1]]="";colors[best[0]][best[1]]="";turn="w";if(wasCap) playSound("capture"); else playSound("move");if(inCheck("w")){playSound("check");shakeBoard();}draw();if(getAllMoves("w").length==0){document.getElementById("msg").innerHTML="خسرت!";onLoss();}}
+function clickCell(r,c){if(gameOver) return;if(mode=="cpu"&&turn=="b"&&!puzzleMode) return;if(sel==null){if(board[r][c]!=""&&colors[r][c]==turn) sel=[r,c];}else{let r1=sel[0],c1=sel[1];if(r==r1&&c==c1){sel=null;}else if(canMove(r1,c1,r,c)){let ms=r1+","+c1+","+r+","+c;if(puzzleMode){if(ms==puzzleSolution){board[r][c]=board[r1][c1];colors[r][c]=colors[r1][c1];board[r1][c1]="";colors[r1][c1]="";sel=null;draw();playSound("win");if(puzzleReward==500){let ts=new Date().getFullYear()+"-"+new Date().getMonth()+"-"+new Date().getDate();localStorage.setItem("daily_chal_date",ts);let total=parseInt(localStorage.getItem("chess_total")||"0")+500;localStorage.setItem("chess_total",total);document.getElementById("msg").innerHTML="صح! +500 نقطة لتحدي اليوم 🎉";document.getElementById("dailyChalText").innerHTML="✅ حليت تحدي النهاردة";}else{document.getElementById("msg").innerHTML="صحححح! 🎉";document.getElementById("puzzleBox").innerHTML="صح! جرب اللي بعده";}puzzleMode=false;puzzleReward=0;loadDaily();return;}else{document.getElementById("msg").innerHTML="غلط! جرب تاني";sel=null;draw();return;}}let wasCap=board[r][c]!="";let oldP=board[r][c],oldC=colors[r][c];board[r][c]=board[r1][c1];colors[r][c]=colors[r1][c1];board[r1][c1]="";colors[r1][c1]="";if(inCheck(turn)){board[r1][c1]=board[r][c];colors[r1][c1]=colors[r][c];board[r][c]=oldP;colors[r][c]=oldC;document.getElementById("msg").innerHTML="مينفعش! الملك هيتكش!";}else{if(board[r][c]=="P"&&r==0) board[r][c]="Q";turn=turn=="w"?"b":"w";sel=null;if(wasCap) playSound("capture"); else playSound("move");if(inCheck(turn)){playSound("check");shakeBoard();document.getElementById("msg").innerHTML="كش! ♟️";}draw();if(mode=="cpu"&&turn=="b") setTimeout(computerMove,500);return;}sel=null;}else{if(board[r][c]!=""&&colors[r][c]==turn) sel=[r,c];else document.getElementById("msg").innerHTML="حركة غلط!";}}draw();}
+initBoard();draw();renderShop();updateTimerUI();updateRankUI();
+</script>
+</body>
+</html>
